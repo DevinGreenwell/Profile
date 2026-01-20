@@ -1,0 +1,1204 @@
+/* BrewSelector Web App - Theme matching iOS app */
+
+:root {
+  /* Primary backgrounds */
+  --deep-navy: rgb(31, 31, 31);
+  --mid-navy: rgb(46, 46, 46);
+  --card-navy: rgb(56, 56, 56);
+  
+  /* Accent colors */
+  --rust: rgb(198, 93, 59);
+  --rust-light: rgb(217, 115, 77);
+  --fog-grey: rgb(141, 153, 174);
+  --canvas: rgb(242, 242, 240);
+  --warning: rgb(191, 56, 56);
+  
+  /* Aliases */
+  --dark-chocolate: var(--deep-navy);
+  --rich-brown: var(--mid-navy);
+  --card-bg: var(--card-navy);
+  --copper: var(--rust);
+  --amber: var(--rust-light);
+  --cream: var(--canvas);
+  --light-tan: var(--fog-grey);
+  --cherry: var(--warning);
+  
+  /* Shadows */
+  --shadow-soft: rgba(0, 0, 0, 0.35);
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--dark-chocolate);
+  color: var(--cream);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Layout */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* Header */
+.branding-header {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.branding-header .welcome {
+  font-size: 14px;
+  color: var(--fog-grey);
+  margin-bottom: 4px;
+}
+
+.branding-header .title {
+  font-family: 'Didot', 'Times New Roman', serif;
+  font-size: 42px;
+  font-weight: bold;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.branding-header .subtitle {
+  font-size: 14px;
+  color: var(--fog-grey);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(198, 93, 59, 0.2);
+}
+
+.card-gradient {
+  background: linear-gradient(180deg, var(--card-navy) 0%, var(--mid-navy) 100%);
+}
+
+/* Mode Selection Buttons */
+.mode-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  border: 1.5px solid rgba(198, 93, 59, 0.6);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.mode-button:hover {
+  border-color: var(--copper);
+  transform: scale(1.01);
+}
+
+.mode-button .icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(198, 93, 59, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.mode-button .icon-circle svg,
+.mode-button .icon-circle i {
+  color: var(--copper);
+  font-size: 24px;
+}
+
+.mode-button .content {
+  flex: 1;
+}
+
+.mode-button .content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.mode-button .content p {
+  font-size: 12px;
+  color: var(--fog-grey);
+}
+
+.mode-button .chevron {
+  color: var(--copper);
+  font-size: 18px;
+}
+
+/* Section Headers */
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.section-header p {
+  font-size: 13px;
+  color: var(--fog-grey);
+}
+
+/* Grid Layout for Brew Methods */
+.brew-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.brew-method-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  background: transparent;
+  border: 1px solid rgba(198, 93, 59, 0.2);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.brew-method-card:hover {
+  transform: scale(1.02);
+}
+
+.brew-method-card.selected {
+  border: 2px solid var(--copper);
+  transform: scale(1.02);
+}
+
+.brew-method-card .icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+  color: var(--cream);
+  opacity: 0.9;
+}
+
+.brew-method-card.selected .icon {
+  color: var(--copper);
+  opacity: 1;
+}
+
+.brew-method-card .name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+
+.brew-method-card.selected .name {
+  color: var(--copper);
+}
+
+.brew-method-card .desc {
+  font-size: 10px;
+  color: var(--light-tan);
+  opacity: 0.7;
+}
+
+.brew-method-card.selected .desc {
+  color: var(--copper);
+  opacity: 0.85;
+}
+
+/* Flavor Notes Grid */
+.flavor-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.flavor-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  background: transparent;
+  border: 1px solid rgba(198, 93, 59, 0.25);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 60px;
+}
+
+.flavor-chip:hover {
+  border-color: var(--copper);
+}
+
+.flavor-chip.selected {
+  background: rgba(198, 93, 59, 0.2);
+  border: 2px solid var(--copper);
+}
+
+.flavor-chip .emoji {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.flavor-chip .label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.flavor-chip.selected .label {
+  color: var(--copper);
+}
+
+/* Preference Sliders */
+.preference-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.preference-row label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.preference-select {
+  background: var(--mid-navy);
+  color: var(--cream);
+  border: 1px solid rgba(198, 93, 59, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.preference-select:focus {
+  outline: none;
+  border-color: var(--copper);
+}
+
+/* Taste Balance Slider */
+.taste-slider-container {
+  padding: 8px 0;
+}
+
+.taste-slider {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, var(--amber), var(--fog-grey), var(--mid-navy));
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.taste-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--copper);
+  border-radius: 50%;
+  border: 3px solid var(--cream);
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.taste-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.taste-labels span {
+  font-size: 11px;
+  color: var(--fog-grey);
+}
+
+/* Body Preference Chips */
+.chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.selectable-chip {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid rgba(198, 93, 59, 0.25);
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--cream);
+  transition: all 0.2s ease;
+}
+
+.selectable-chip:hover {
+  border-color: var(--copper);
+}
+
+.selectable-chip.selected {
+  background: rgba(198, 93, 59, 0.2);
+  border: 2px solid var(--copper);
+  color: var(--copper);
+  font-weight: 600;
+}
+
+/* Experience Level */
+.experience-list {
+  border: 1px solid rgba(198, 93, 59, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.experience-row {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(198, 93, 59, 0.15);
+}
+
+.experience-row:last-child {
+  border-bottom: none;
+}
+
+.experience-row:hover {
+  background: var(--mid-navy);
+}
+
+.experience-row.selected {
+  border: 1.5px solid var(--copper);
+}
+
+.experience-row .desc {
+  flex: 1;
+  font-size: 12px;
+  color: var(--fog-grey);
+}
+
+.experience-row.selected .desc {
+  color: var(--cream);
+}
+
+.experience-row .level-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-right: 12px;
+}
+
+.experience-row.selected .level-name {
+  color: var(--copper);
+}
+
+.experience-row .radio {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--fog-grey);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experience-row.selected .radio {
+  border-color: var(--copper);
+}
+
+.experience-row.selected .radio::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--copper);
+  border-radius: 50%;
+}
+
+/* Profile Review Card */
+.profile-review {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(198, 93, 59, 0.4);
+}
+
+.profile-review-header {
+  background: linear-gradient(135deg, var(--copper), var(--amber));
+  padding: 16px;
+  color: var(--dark-chocolate);
+}
+
+.profile-review-header .methods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.method-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+.method-badge .icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.method-badge .name {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.profile-review-body {
+  background: var(--card-bg);
+  padding: 16px;
+}
+
+.notes-row {
+  margin-bottom: 16px;
+}
+
+.notes-row .label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--copper);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.notes-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.note-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: rgba(198, 93, 59, 0.15);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--cream);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-item .label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--copper);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.spec-item .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--copper), var(--amber));
+  color: var(--dark-chocolate);
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--copper);
+  border: 2px solid var(--copper);
+}
+
+.btn-secondary:hover {
+  background: rgba(198, 93, 59, 0.1);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fog-grey);
+  padding: 8px 16px;
+}
+
+.btn-ghost:hover {
+  color: var(--cream);
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 16px;
+}
+
+.nav-bar .back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--copper);
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-bar .step-indicator {
+  font-size: 13px;
+  color: var(--fog-grey);
+}
+
+/* Brew Calculator Gauge */
+.gauge-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.ratio-gauge {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.ratio-gauge svg {
+  transform: rotate(90deg);
+}
+
+.gauge-track {
+  fill: none;
+  stroke: var(--card-navy);
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: url(#gaugeGradient);
+  stroke-width: 20;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.gauge-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.gauge-center .ratio-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--fog-grey);
+  letter-spacing: 1px;
+}
+
+.gauge-center .ratio-value {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.gauge-center .ratio-value span {
+  color: var(--copper);
+}
+
+.gauge-center .strength-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--copper);
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+/* Calculator Controls */
+.calc-controls {
+  background: transparent;
+  border: 1px solid rgba(198, 93, 59, 0.22);
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.method-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.method-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.method-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid rgba(198, 93, 59, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  min-width: 70px;
+  transition: all 0.2s ease;
+}
+
+.method-pill:hover {
+  border-color: var(--copper);
+}
+
+.method-pill.selected {
+  border: 2px solid var(--copper);
+}
+
+.method-pill .icon {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.method-pill .name {
+  font-size: 10px;
+  color: var(--cream);
+}
+
+.method-pill.selected .icon,
+.method-pill.selected .name {
+  color: var(--copper);
+}
+
+.quick-dose-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.dose-btn {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid rgba(198, 93, 59, 0.25);
+  border-radius: 16px;
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dose-btn:hover {
+  border-color: var(--copper);
+}
+
+.dose-btn.selected {
+  border: 2px solid var(--copper);
+  color: var(--copper);
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(198, 93, 59, 0.15);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+}
+
+.settings-row label {
+  font-size: 14px;
+  color: var(--fog-grey);
+}
+
+.settings-row .unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--copper);
+  margin-left: 4px;
+}
+
+.settings-row input[type="number"] {
+  width: 80px;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  padding: 4px;
+}
+
+.settings-row input[type="number"]:focus {
+  outline: none;
+}
+
+.settings-row .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.settings-row .value.accent {
+  color: var(--copper);
+}
+
+/* Bean Cards */
+.bean-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bean-card {
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid rgba(198, 93, 59, 0.2);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bean-card:hover {
+  border-color: var(--copper);
+}
+
+.bean-card.selected {
+  border: 2px solid var(--copper);
+  background: rgba(198, 93, 59, 0.1);
+}
+
+.bean-card .bean-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.bean-card .bean-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.bean-card .bean-origin {
+  font-size: 12px;
+  color: var(--fog-grey);
+}
+
+.bean-card .bean-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.bean-card .bean-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--cream);
+  background: rgba(198, 93, 59, 0.15);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Recommendation Results */
+.result-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.result-header {
+  background: linear-gradient(135deg, var(--copper), var(--amber));
+  padding: 20px;
+  color: var(--dark-chocolate);
+}
+
+.result-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.result-header .origin {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.result-body {
+  padding: 16px;
+}
+
+.result-section {
+  margin-bottom: 16px;
+}
+
+.result-section:last-child {
+  margin-bottom: 0;
+}
+
+.result-section h3 {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--copper);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.result-section p {
+  font-size: 14px;
+  color: var(--cream);
+  line-height: 1.6;
+}
+
+/* Brew Method Rankings */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid rgba(198, 93, 59, 0.2);
+}
+
+.ranking-item .rank {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--copper);
+  width: 30px;
+}
+
+.ranking-item .method-info {
+  flex: 1;
+  margin-left: 12px;
+}
+
+.ranking-item .method-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.ranking-item .method-reason {
+  font-size: 12px;
+  color: var(--fog-grey);
+}
+
+.ranking-item .match-percent {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* Blend Profile */
+.blend-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(198, 93, 59, 0.2);
+}
+
+.blend-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--copper);
+  margin-bottom: 12px;
+}
+
+.blend-component {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(198, 93, 59, 0.15);
+}
+
+.blend-component:last-child {
+  border-bottom: none;
+}
+
+.blend-component .role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.blend-component .name {
+  font-size: 14px;
+  color: var(--cream);
+}
+
+.blend-component .desc {
+  font-size: 12px;
+  color: var(--fog-grey);
+}
+
+/* Brewing Parameters */
+.params-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.param-item {
+  padding: 12px;
+  background: var(--mid-navy);
+  border-radius: 10px;
+}
+
+.param-item .label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--copper);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.param-item .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--card-navy);
+  border-top-color: var(--copper);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 16px;
+  color: var(--fog-grey);
+  font-size: 14px;
+}
+
+/* Footer */
+.footer-spacer {
+  height: 100px;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: rgba(198, 93, 59, 0.3);
+  margin: 16px 0;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.text-copper { color: var(--copper); }
+.text-cream { color: var(--cream); }
+.text-fog { color: var(--fog-grey); }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.flex-1 { flex: 1; }
+
+/* Hidden class for navigation */
+.hidden { display: none !important; }
+
+/* Actions row */
+.actions-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.actions-row .btn {
+  flex: 1;
+}
+
+/* Temperature slider */
+.time-slider-container {
+  padding: 8px 0;
+}
+
+.time-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--card-navy);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--copper);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.time-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.time-labels span {
+  font-size: 10px;
+  color: var(--fog-grey);
+}
+
+/* Search input */
+.search-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 40px;
+  background: var(--card-bg);
+  border: 1px solid rgba(198, 93, 59, 0.2);
+  border-radius: 12px;
+  color: var(--cream);
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--copper);
+}
+
+.search-input::placeholder {
+  color: var(--fog-grey);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fog-grey);
+}
+
+/* Tips box */
+.tip-box {
+  padding: 12px;
+  background: rgba(198, 93, 59, 0.1);
+  border-radius: 10px;
+  border-left: 3px solid var(--copper);
+}
+
+.tip-box .tip-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--copper);
+  margin-bottom: 4px;
+}
+
+.tip-box .tip-content {
+  font-size: 13px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .brew-method-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .flavor-notes-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .branding-header .title {
+    font-size: 36px;
+  }
+}
